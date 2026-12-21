@@ -11,6 +11,27 @@
       legalName = "TODO: Company Private Limited";
       description = "TODO: one sentence about what the company does.";
       jurisdiction = "TODO";
+
+      ## Placeholder brand: neutral values that show the shape and generate
+      ## brand/ exports (design tokens, CSS, Tailwind theme). Replace them.
+      brand = {
+        colors = {
+          primary = "#6b7280"; # TODO: your main brand colour
+          background = "#ffffff"; # TODO
+          text = "#111827"; # TODO
+          muted = "#9ca3af"; # TODO
+        };
+        fonts = {
+          heading = ["system-ui" "sans-serif"]; # TODO: your heading family first
+          body = ["system-ui" "sans-serif"]; # TODO: your body family first
+        };
+        logo = "assets/logo.svg"; # TODO: replace the placeholder file
+        logos.mark = {
+          description = "TODO: describe your primary mark and when to use it.";
+          files.svg = "assets/logo.svg";
+        };
+        guidelines = ["TODO: one usage rule per entry, e.g. which colour is for links only."];
+      };
     };
 
     roles.founder = {
