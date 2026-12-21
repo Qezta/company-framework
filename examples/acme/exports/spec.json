@@ -38,10 +38,26 @@
         "text": "#ccc"
       },
       "fonts": {
-        "body": "Roboto",
+        "body": [
+          "Roboto",
+          "sans-serif"
+        ],
         "heading": "Roboto Flex"
       },
-      "logo": "assets/logo.svg"
+      "guidelines": [
+        "Use the primary colour for links and highlights only, never for body text.",
+        "Keep clear space around the ring equal to its stroke width."
+      ],
+      "logo": "assets/logo.svg",
+      "logos": {
+        "ring": {
+          "description": "Primary mark, a ring in the primary colour.",
+          "files": {
+            "png": "https://acme.example/logo.png",
+            "svg": "assets/logo.svg"
+          }
+        }
+      }
     },
     "contacts": {
       "general": "hello@acme.example",

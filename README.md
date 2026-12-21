@@ -71,6 +71,7 @@ flowchart LR
     slo["OpenSLO"]
     agents["AGENTS.md · llms.txt"]
     proj["public projection"]
+    brand["design tokens<br/>+ CSS / Tailwind"]
   end
   subgraph execution["Execution (any tool)"]
     portal["developer portals"]
@@ -81,8 +82,9 @@ flowchart LR
     slot["SLO tooling"]
     ai["AI agents"]
     iac["infrastructure as code"]
+    web["websites · design tools"]
   end
-  nix --> spec & bs & scim & co & opa & sw & slo & agents & proj
+  nix --> spec & bs & scim & co & opa & sw & slo & agents & proj & brand
   md --> agents
   bs --> portal
   scim --> idp
@@ -92,6 +94,7 @@ flowchart LR
   slo --> slot
   agents --> ai
   proj --> iac
+  brand --> web
 ```
 
 - **Humans read it → Markdown.** Policies, ADRs, SOPs.
@@ -182,7 +185,7 @@ that uses every option.
 
 | Option | Holds |
 | --- | --- |
-| `company.entity` | Names, jurisdiction, public registration ids, domains, contacts, links, brand |
+| `company.entity` | Names, jurisdiction, public registration ids, domains, contacts, links, brand (palette, fonts, logos, usage rules) |
 | `company.people.<id>` | Name, email, GitHub login, roles, status, start/end dates |
 | `company.roles.<id>` | Description, parent role, GitHub team + permission, responsibilities |
 | `company.domains.<id>` | Description, owning role |

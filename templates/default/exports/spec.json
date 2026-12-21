@@ -14,7 +14,9 @@
     "brand": {
       "colors": {},
       "fonts": {},
-      "logo": null
+      "guidelines": [],
+      "logo": null,
+      "logos": {}
     },
     "contacts": {
       "general": null,

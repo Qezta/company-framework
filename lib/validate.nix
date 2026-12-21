@@ -35,6 +35,10 @@
           echo "pricing.json: pricing schema"
           check-jsonschema --schemafile ${schemas}/pricing.schema.json pricing.json
         fi
+        if [ -f brand/brand.tokens.json ]; then
+          echo "brand/brand.tokens.json: design tokens schema (DTCG 2025.10 subset)"
+          check-jsonschema --schemafile ${schemas}/design-tokens.schema.json brand/brand.tokens.json
+        fi
         if [ -f public/projection.json ]; then
         echo "public/projection.json: projection schema (no personal fields)"
         check-jsonschema --schemafile ${schemas}/projection.schema.json public/projection.json

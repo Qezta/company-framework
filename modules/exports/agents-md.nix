@@ -54,6 +54,18 @@
 
   decisionLines = map (x: "**${x.title}** (`${x.file}`)${lib.optionalString (x.status != null) ": ${x.status}"}") cfg.decisions;
 
+  ## Enough for an agent building UI to stay on brand without opening the
+  ## company repository. Logo paths stay out: they point into a repository
+  ## the reader may not have.
+  brand = cfg.entity.brand;
+  hasBrandFiles = config.output.files ? "brand/brand.tokens.json";
+  brandLines =
+    lib.optional (brand.colors != {}) ("Colours: " + lib.concatStringsSep ", " (lib.mapAttrsToList (n: c: "`${n}` ${c}") brand.colors))
+    ++ lib.optional (brand.fonts != {}) ("Fonts: " + lib.concatStringsSep "; " (lib.mapAttrsToList (n: f: "`${n}` ${lib.concatStringsSep ", " (lib.toList f)}") brand.fonts))
+    ++ lib.mapAttrsToList (n: l: "Logo `${n}` (${lib.concatStringsSep ", " (lib.attrNames l.files)})${lib.optionalString (l.description != "") ": ${l.description}"}") brand.logos
+    ++ lib.optional hasBrandFiles "Design tokens: `brand/brand.tokens.json`, CSS variables: `brand/brand.css`, Tailwind v4 theme: `brand/tailwind.css` (company exports)";
+  brandSection = bullets brandLines + lib.optionalString (brand.guidelines != []) "\nUsage rules:\n\n${bullets brand.guidelines}";
+
   company = ''
     # ${cfg.entity.name}: agent context
 
@@ -65,7 +77,7 @@
         "Jurisdiction: ${cfg.entity.jurisdiction}"
       ]
       ++ lib.optional (cfg.entity.domains != []) "Domains: ${lib.concatStringsSep ", " cfg.entity.domains}"
-      ++ lib.optional (cfg.entity.contacts.security != null) "Security contact: ${cfg.entity.contacts.security}"))}${section "Roles" rolesTable}${section "Systems" systemsTable}${section "Policies" (bullets policyLines)}${section "Processes" (bullets processLines)}${section "Decisions" (bullets decisionLines)}'';
+      ++ lib.optional (cfg.entity.contacts.security != null) "Security contact: ${cfg.entity.contacts.security}"))}${section "Brand" (lib.optionalString (brandLines != [] || brand.guidelines != []) brandSection)}${section "Roles" rolesTable}${section "Systems" systemsTable}${section "Policies" (bullets policyLines)}${section "Processes" (bullets processLines)}${section "Decisions" (bullets decisionLines)}'';
 
   repoDoc = repo: let
     ids = d.systemsByRepo.${repo};
@@ -111,6 +123,7 @@
       link "spec.json" "the whole company spec as JSON"
       ++ link "agents/AGENTS.md" "company context for AI agents"
       ++ link "pricing.json" "plans and prices"
+      ++ link "brand/brand.tokens.json" "brand colours and fonts as design tokens"
       ++ link "opa/data.json" "data for Open Policy Agent policies"
     )}
     ## Repositories

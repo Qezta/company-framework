@@ -241,7 +241,7 @@ string
 
 
 
-Brand colours as hex (` #rgb ` or ` #rrggbb `), keyed by name\.
+Brand colours as hex (` #rgb ` or ` #rrggbb `), keyed by name\. Exported as design tokens and CSS variables\.
 
 
 
@@ -262,6 +262,7 @@ attribute set of string
 
 ```nix
 {
+  background = "#060606";
   primary = "#ff0052";
 }
 ```
@@ -275,12 +276,14 @@ attribute set of string
 
 
 
-Font families keyed by role\.
+Font families keyed by role\. A list gives fallbacks, most preferred
+first; CSS generic families (` sans-serif `, ` monospace `…) are
+written unquoted in the CSS export\.
 
 
 
 *Type:*
-attribute set of string
+attribute set of (string or non-empty (list of string))
 
 
 
@@ -296,8 +299,46 @@ attribute set of string
 
 ```nix
 {
+  body = [
+    "Inter"
+    "sans-serif"
+  ];
   heading = "Roboto Flex";
 }
+```
+
+*Declared by:*
+ - [modules/entity\.nix](https://github.com/Qezta/company-framework/blob/main/modules/entity.nix)
+
+
+
+## company\.entity\.brand\.guidelines
+
+
+
+Usage rules for people and AI agents, one per entry\. Exported in the agent context\.
+
+
+
+*Type:*
+list of string
+
+
+
+*Default:*
+
+```nix
+[ ]
+```
+
+
+
+*Example:*
+
+```nix
+[
+  "Use the primary colour for links and highlights only."
+]
 ```
 
 *Declared by:*
@@ -309,7 +350,7 @@ attribute set of string
 
 
 
-Logo path relative to the company repository root\.
+Primary logo path relative to the company repository root\.
 
 
 
@@ -330,6 +371,118 @@ null
 
 ```nix
 "assets/logo.svg"
+```
+
+*Declared by:*
+ - [modules/entity\.nix](https://github.com/Qezta/company-framework/blob/main/modules/entity.nix)
+
+
+
+## company\.entity\.brand\.logos
+
+
+
+Every mark the company uses, keyed by name\. Each lists its files by
+variant, so tools and agents pick the right one (dark or light
+background, vector or raster, 3D) without guessing\.
+
+
+
+*Type:*
+attribute set of (submodule)
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  mark = {
+    description = "Primary mark.";
+    files = {
+      svg-dark = "assets/logos/mark-dark.svg";
+      svg-light = "assets/logos/mark-light.svg";
+      png = "https://example.com/mark.png";
+    };
+  };
+}
+
+```
+
+*Declared by:*
+ - [modules/entity\.nix](https://github.com/Qezta/company-framework/blob/main/modules/entity.nix)
+
+
+
+## company\.entity\.brand\.logos\.\<name>\.description
+
+
+
+What the mark is and when to use it\.
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+""
+```
+
+
+
+*Example:*
+
+```nix
+"Primary mark, for dark backgrounds."
+```
+
+*Declared by:*
+ - [modules/entity\.nix](https://github.com/Qezta/company-framework/blob/main/modules/entity.nix)
+
+
+
+## company\.entity\.brand\.logos\.\<name>\.files
+
+
+
+Files keyed by variant: a path relative to the company
+repository root (checked to exist when ` company.root ` is set)
+or an ` https:// ` URL\.
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  svg-dark = "assets/logos/mark-dark.svg";
+}
 ```
 
 *Declared by:*
@@ -741,6 +894,30 @@ true
 
 *Declared by:*
  - [modules/exports/backstage\.nix](https://github.com/Qezta/company-framework/blob/main/modules/exports/backstage.nix)
+
+
+
+## company\.exports\.brand\.enable
+
+
+
+Whether to export ` brand/brand.tokens.json ` (design tokens), ` brand/brand.css ` and ` brand/tailwind.css ` when brand colours or fonts are set\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/exports/brand\.nix](https://github.com/Qezta/company-framework/blob/main/modules/exports/brand.nix)
 
 
 
@@ -2572,8 +2749,6 @@ list of string
 
 ## company\.systems\.\<name>\.description
 
-
-
 What the system is\.
 
 
@@ -2709,6 +2884,8 @@ string
 
 
 ## company\.systems\.\<name>\.repo
+
+
 
 Source repository as ` Org/name `\.
 
