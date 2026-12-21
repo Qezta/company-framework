@@ -32,9 +32,20 @@
         };
         fonts = {
           heading = "Roboto Flex";
-          body = "Roboto";
+          body = ["Roboto" "sans-serif"];
         };
         logo = "assets/logo.svg";
+        logos.ring = {
+          description = "Primary mark, a ring in the primary colour.";
+          files = {
+            svg = "assets/logo.svg";
+            png = "https://acme.example/logo.png";
+          };
+        };
+        guidelines = [
+          "Use the primary colour for links and highlights only, never for body text."
+          "Keep clear space around the ring equal to its stroke width."
+        ];
       };
     };
 

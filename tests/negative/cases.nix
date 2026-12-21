@@ -165,6 +165,21 @@ in [
     module.company.entity.brand.colors.accent = "red";
   }
   {
+    name = "bad-brand-token-name";
+    expect = "brand color name 'brand.red' may only use letters, digits, '-' and '_'";
+    module.company.entity.brand.colors."brand.red" = "#f00";
+  }
+  {
+    name = "missing-brand-logo-file";
+    expect = "brand logo 'broken' svg file does not exist: 'assets/missing.svg'";
+    module.company.entity.brand.logos.broken.files.svg = "assets/missing.svg";
+  }
+  {
+    name = "brand-logo-outside-repo";
+    expect = "brand logo 'broken' svg must be a relative path inside the repository";
+    module.company.entity.brand.logos.broken.files.svg = "../secret.svg";
+  }
+  {
     name = "bad-repo-format";
     expect = "system 'norepo' repo must look like 'Org/name'";
     module.company.systems.norepo = {

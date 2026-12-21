@@ -11,6 +11,18 @@ Acme makes configurable widgets for small workshops.
 - Domains: acme.example, acme-widgets.example
 - Security contact: security@acme.example
 
+## Brand
+
+- Colours: `background` #060606, `primary` #ff0052, `text` #ccc
+- Fonts: `body` Roboto, sans-serif; `heading` Roboto Flex
+- Logo `ring` (png, svg): Primary mark, a ring in the primary colour.
+- Design tokens: `brand/brand.tokens.json`, CSS variables: `brand/brand.css`, Tailwind v4 theme: `brand/tailwind.css` (company exports)
+
+Usage rules:
+
+- Use the primary colour for links and highlights only, never for body text.
+- Keep clear space around the ring equal to its stroke width.
+
 ## Roles
 
 | Role | Parent | GitHub team | Responsibilities |

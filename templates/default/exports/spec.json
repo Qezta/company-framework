@@ -12,9 +12,34 @@
   "domains": {},
   "entity": {
     "brand": {
-      "colors": {},
-      "fonts": {},
-      "logo": null
+      "colors": {
+        "background": "#ffffff",
+        "muted": "#9ca3af",
+        "primary": "#6b7280",
+        "text": "#111827"
+      },
+      "fonts": {
+        "body": [
+          "system-ui",
+          "sans-serif"
+        ],
+        "heading": [
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "guidelines": [
+        "TODO: one usage rule per entry, e.g. which colour is for links only."
+      ],
+      "logo": "assets/logo.svg",
+      "logos": {
+        "mark": {
+          "description": "TODO: describe your primary mark and when to use it.",
+          "files": {
+            "svg": "assets/logo.svg"
+          }
+        }
+      }
     },
     "contacts": {
       "general": null,

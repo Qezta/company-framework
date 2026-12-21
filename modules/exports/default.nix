@@ -18,6 +18,7 @@ in {
     ./documents.nix
     ./public-projection.nix
     ./pirol.nix
+    ./brand.nix
   ];
 
   options.output.files = mkOption {

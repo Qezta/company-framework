@@ -23,6 +23,8 @@
 
   isEmail = s: match "[^@[:space:]]+@[^@[:space:]]+\\.[^@[:space:]]+" s != null;
   isHexColor = s: match "#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})" s != null;
+  isTokenName = s: match "[A-Za-z0-9][A-Za-z0-9_-]*" s != null;
+  isUrl = s: match "https://[^[:space:]]+" s != null;
   isRepo = s: match "[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+" s != null;
 
   currentPeople = lib.filterAttrs (_: p: p.status != "former") cfg.people;
@@ -76,7 +78,28 @@
   entityChecks =
     lib.mapAttrsToList (name: e: check (isEmail e) "entity contact '${name}' has an invalid email address: '${e}'")
     (lib.filterAttrs (_: e: e != null) cfg.entity.contacts)
-    ++ lib.mapAttrsToList (name: c: check (isHexColor c) "brand color '${name}' is not a hex color: '${c}'") cfg.entity.brand.colors;
+    ++ lib.mapAttrsToList (name: c: check (isHexColor c) "brand color '${name}' is not a hex color: '${c}'") cfg.entity.brand.colors
+    ++ brandChecks;
+
+  ## Brand names end up as design-token and CSS variable names.
+  brandChecks = let
+    b = cfg.entity.brand;
+    named = kind: attrs: map (n: check (isTokenName n) "brand ${kind} name '${n}' may only use letters, digits, '-' and '_'") (attrNames attrs);
+    ## Local files must stay inside the repository and exist (when root is
+    ## set), so a renamed asset fails the build instead of a website.
+    fileChecks = logo: variant: f:
+      lib.optionals (!isUrl f) (
+        [(check (f != "" && !(lib.hasPrefix "/" f) && !(lib.hasInfix ".." f)) "brand logo '${logo}' ${variant} must be a relative path inside the repository or an https:// URL, got '${f}'")]
+        ++ lib.optional (cfg.root != null) (check (builtins.pathExists (cfg.root + "/${f}")) "brand logo '${logo}' ${variant} file does not exist: '${f}'")
+      );
+  in
+    named "color" b.colors
+    ++ named "font" b.fonts
+    ++ named "logo" b.logos
+    ++ forEach b.logos (id: l:
+      [(check (l.files != {}) "brand logo '${id}' lists no files")]
+      ++ named "logo '${id}' variant" l.files
+      ++ forEach l.files (fileChecks id));
 in {
   options = {
     assertions = mkOption {

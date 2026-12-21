@@ -9,6 +9,17 @@ TODO: one sentence about what the company does.
 - Legal name: TODO: Company Private Limited
 - Jurisdiction: TODO
 
+## Brand
+
+- Colours: `background` #ffffff, `muted` #9ca3af, `primary` #6b7280, `text` #111827
+- Fonts: `body` system-ui, sans-serif; `heading` system-ui, sans-serif
+- Logo `mark` (svg): TODO: describe your primary mark and when to use it.
+- Design tokens: `brand/brand.tokens.json`, CSS variables: `brand/brand.css`, Tailwind v4 theme: `brand/tailwind.css` (company exports)
+
+Usage rules:
+
+- TODO: one usage rule per entry, e.g. which colour is for links only.
+
 ## Roles
 
 | Role | Parent | GitHub team | Responsibilities |

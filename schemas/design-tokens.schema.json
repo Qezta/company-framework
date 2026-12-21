@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Qezta/company-framework/schemas/design-tokens.schema.json",
+  "title": "Brand design tokens",
+  "description": "brand/brand.tokens.json emitted by company-framework: the subset of the Design Tokens Community Group format 2025.10 it uses (a color group and a fontFamily group).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$description": {
+      "type": "string"
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "$type"
+      ],
+      "properties": {
+        "$type": {
+          "const": "color"
+        }
+      },
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_-]*$": {
+          "$ref": "#/$defs/colorToken"
+        }
+      },
+      "additionalProperties": false
+    },
+    "font": {
+      "type": "object",
+      "required": [
+        "$type"
+      ],
+      "properties": {
+        "$type": {
+          "const": "fontFamily"
+        }
+      },
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_-]*$": {
+          "$ref": "#/$defs/fontToken"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "colorToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$value"
+      ],
+      "properties": {
+        "$value": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "colorSpace",
+            "components"
+          ],
+          "properties": {
+            "colorSpace": {
+              "const": "srgb"
+            },
+            "components": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "alpha": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "hex": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "fontToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "$value"
+      ],
+      "properties": {
+        "$value": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
