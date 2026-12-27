@@ -1,0 +1,8 @@
+name: company-spec
+version: 1.0.0
+description: Repository guidance for company-spec
+type: instructions
+target:
+  - claude
+  - codex
+  - opencode

@@ -265,3 +265,7 @@ See [AGENTS.md](AGENTS.md) for contribution rules and
 </div>
 
 [back-to-top]: https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square&color=purple
+
+## Agent instructions
+
+Edit `.apm/instructions/`, then run `apm compile` from this directory to generate local `AGENTS.md` and `CLAUDE.md`.
