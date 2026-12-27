@@ -268,4 +268,4 @@ See [AGENTS.md](AGENTS.md) for contribution rules and
 
 ## Agent instructions
 
-Edit `.apm/instructions/`, then run `apm compile` from this directory to generate local `AGENTS.md` and `CLAUDE.md`.
+Edit `.apm/instructions/`. `nix develop` (or approved direnv entry) runs `apm install` and `apm compile` when inputs change or `AGENTS.md` or `CLAUDE.md` is missing. Set `APM_INIT=0` to skip.

@@ -1,0 +1,21 @@
+lockfile_version: '4'
+apm_version: 1.0.2
+manifest_targets:
+- claude
+- codex
+- opencode
+dependencies: []
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/rules/project-knowledge.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:e3f245cebc85ebca0f86c5b4ed175f09bb424b8d38462bcc397b16749772758e
+local_deployed_files:
+- .claude/rules/project-knowledge.md
+local_deployed_file_hashes:
+  .claude/rules/project-knowledge.md: sha256:e3f245cebc85ebca0f86c5b4ed175f09bb424b8d38462bcc397b16749772758e

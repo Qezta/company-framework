@@ -5,12 +5,17 @@
 }: {
   imports = [inputs.devshell.flakeModule];
 
-  perSystem = {pkgs, ...}: {
+  perSystem = {pkgs, ...}: let
+    customLib = import (inputs.infra-nixCfg + "/lib/custom.nix") {inherit (pkgs) lib;};
+    apm = customLib.mkApmBin pkgs;
+  in {
     devshells.default = {
       devshell = rec {
         name = "company-framework";
         motd = "{202}Welcome to {91}${name} {202}devshell!{reset} \n $(menu)";
+        startup.apm-init.text = customLib.mkApmInit pkgs apm;
         packages = lib.attrsets.attrValues {
+          inherit apm;
           inherit
             (pkgs)
             alejandra

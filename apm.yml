@@ -2,7 +2,7 @@ name: company-framework
 version: 1.0.0
 description: Repository guidance for company-framework
 type: instructions
-target:
+targets:
   - claude
   - codex
   - opencode
