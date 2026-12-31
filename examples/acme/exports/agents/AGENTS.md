@@ -14,6 +14,7 @@ Acme makes configurable widgets for small workshops.
 ## Brand
 
 - Colours: `background` #060606, `primary` #ff0052, `text` #ccc
+- Colours in the light scheme, where different: `background` #f7f7f7, `text` #222
 - Fonts: `body` Roboto, sans-serif; `heading` Roboto Flex
 - Logo `ring` (png, svg): Primary mark, a ring in the primary colour.
 - Design tokens: `brand/brand.tokens.json`, CSS variables: `brand/brand.css`, Tailwind v4 theme: `brand/tailwind.css` (company exports)

@@ -9,6 +9,7 @@
   cases = {
     spec-json = ''jq '.people.asha.status = "retired"' spec.json > t && mv t spec.json'';
     brand-tokens = ''jq '.color.primary["$value"].hex = "#FF0052"' brand/brand.tokens.json > t && mv t brand/brand.tokens.json'';
+    brand-scheme-tokens = ''jq '.color.text["$value"].colorSpace = "hsl"' brand/brand.light.tokens.json > t && mv t brand/brand.light.tokens.json'';
     pricing = ''jq '.currency = "inr"' pricing.json > t && mv t pricing.json'';
     scim = ''jq '.Resources[0].active = "yes"' scim/users.json > t && mv t scim/users.json'';
     backstage-name = ''yq -i 'select(document_index == 0).metadata.name = "Not A Valid Name!"' catalog/users.yaml'';

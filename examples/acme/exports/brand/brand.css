@@ -6,3 +6,10 @@
   --font-body: "Roboto", sans-serif;
   --font-heading: "Roboto Flex";
 }
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-background: #f7f7f7;
+    --color-text: #222222;
+  }
+}

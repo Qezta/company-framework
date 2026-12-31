@@ -237,6 +237,84 @@ string
 
 
 
+## company\.entity\.brand\.colorSchemes\.dark
+
+
+
+Colours that replace the ones in ` brand.colors ` for people whose
+system asks for a dark colour scheme\. Name only the colours
+that change; each must exist in ` brand.colors `\. Exported as a
+` prefers-color-scheme: dark ` block in the CSS files and as
+` brand/brand.dark.tokens.json `\.
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  background = "#111827";
+  text = "#f9fafb";
+}
+```
+
+*Declared by:*
+ - [modules/entity\.nix](https://github.com/Qezta/company-framework/blob/main/modules/entity.nix)
+
+
+
+## company\.entity\.brand\.colorSchemes\.light
+
+
+
+Colours that replace the ones in ` brand.colors ` for people whose
+system asks for a light colour scheme\. Name only the colours
+that change; each must exist in ` brand.colors `\. Exported as a
+` prefers-color-scheme: light ` block in the CSS files and as
+` brand/brand.light.tokens.json `\.
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  background = "#ffffff";
+  text = "#111827";
+}
+```
+
+*Declared by:*
+ - [modules/entity\.nix](https://github.com/Qezta/company-framework/blob/main/modules/entity.nix)
+
+
+
 ## company\.entity\.brand\.colors
 
 
@@ -901,7 +979,7 @@ true
 
 
 
-Whether to export ` brand/brand.tokens.json ` (design tokens), ` brand/brand.css ` and ` brand/tailwind.css ` when brand colours or fonts are set\.
+Whether to export ` brand/brand.tokens.json ` (design tokens), ` brand/brand.css ` and ` brand/tailwind.css ` when brand colours or fonts are set, plus ` brand/brand.<scheme>.tokens.json ` for each colour scheme\.
 
 
 
@@ -2691,8 +2769,6 @@ list of string
 
 ## company\.systems\.\<name>\.codeowners\.\*\.pattern
 
-
-
 CODEOWNERS path pattern\.
 
 
@@ -2748,6 +2824,8 @@ list of string
 
 
 ## company\.systems\.\<name>\.description
+
+
 
 What the system is\.
 

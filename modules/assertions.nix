@@ -79,6 +79,9 @@
     lib.mapAttrsToList (name: e: check (isEmail e) "entity contact '${name}' has an invalid email address: '${e}'")
     (lib.filterAttrs (_: e: e != null) cfg.entity.contacts)
     ++ lib.mapAttrsToList (name: c: check (isHexColor c) "brand color '${name}' is not a hex color: '${c}'") cfg.entity.brand.colors
+    ++ concatLists (lib.mapAttrsToList (scheme: colors:
+      lib.mapAttrsToList (name: c: check (isHexColor c) "brand ${scheme} scheme color '${name}' is not a hex color: '${c}'") colors)
+    cfg.entity.brand.colorSchemes)
     ++ brandChecks;
 
   ## Brand names end up as design-token and CSS variable names.
@@ -94,6 +97,11 @@
       );
   in
     named "color" b.colors
+    ## A colour set in one scheme only would leave its variable undefined in
+    ## the other.
+    ++ concatLists (lib.mapAttrsToList (scheme: colors:
+      map (n: check (b.colors ? ${n}) "brand ${scheme} scheme color '${n}' is not in brand colors") (attrNames colors))
+    b.colorSchemes)
     ++ named "font" b.fonts
     ++ named "logo" b.logos
     ++ forEach b.logos (id: l:

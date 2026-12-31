@@ -61,6 +61,7 @@
   hasBrandFiles = config.output.files ? "brand/brand.tokens.json";
   brandLines =
     lib.optional (brand.colors != {}) ("Colours: " + lib.concatStringsSep ", " (lib.mapAttrsToList (n: c: "`${n}` ${c}") brand.colors))
+    ++ lib.mapAttrsToList (scheme: colors: "Colours in the ${scheme} scheme, where different: " + lib.concatStringsSep ", " (lib.mapAttrsToList (n: c: "`${n}` ${c}") colors)) (lib.filterAttrs (_: colors: colors != {}) brand.colorSchemes)
     ++ lib.optional (brand.fonts != {}) ("Fonts: " + lib.concatStringsSep "; " (lib.mapAttrsToList (n: f: "`${n}` ${lib.concatStringsSep ", " (lib.toList f)}") brand.fonts))
     ++ lib.mapAttrsToList (n: l: "Logo `${n}` (${lib.concatStringsSep ", " (lib.attrNames l.files)})${lib.optionalString (l.description != "") ": ${l.description}"}") brand.logos
     ++ lib.optional hasBrandFiles "Design tokens: `brand/brand.tokens.json`, CSS variables: `brand/brand.css`, Tailwind v4 theme: `brand/tailwind.css` (company exports)";

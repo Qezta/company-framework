@@ -30,6 +30,10 @@
           background = "#060606";
           text = "#ccc";
         };
+        colorSchemes.light = {
+          background = "#f7f7f7";
+          text = "#222";
+        };
         fonts = {
           heading = "Roboto Flex";
           body = ["Roboto" "sans-serif"];
