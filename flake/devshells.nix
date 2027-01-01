@@ -8,6 +8,9 @@
   perSystem = {pkgs, ...}: let
     customLib = import (inputs.infra-nixCfg + "/lib/custom.nix") {inherit (pkgs) lib;};
     apm = customLib.mkApmBin pkgs;
+    ## nixpkgs OPA runs its test suite, which does not compile on
+    ## x86_64-darwin. The local package skips those checks there.
+    open-policy-agent = pkgs.callPackage ../pkgs/opa.nix {};
   in {
     devshells.default = {
       devshell = rec {
@@ -15,7 +18,7 @@
         motd = "{202}Welcome to {91}${name} {202}devshell!{reset} \n $(menu)";
         startup.apm-init.text = customLib.mkApmInit pkgs apm;
         packages = lib.attrsets.attrValues {
-          inherit apm;
+          inherit apm open-policy-agent;
           inherit
             (pkgs)
             alejandra
@@ -25,7 +28,6 @@
             jq
             yq-go
             check-jsonschema
-            open-policy-agent
             regal
             hledger
             gitleaks
