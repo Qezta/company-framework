@@ -1,3 +1,8 @@
+---
+description: Repository guidance for company-spec
+applyTo: "**"
+---
+
 # Agent instructions
 
 This repository describes the company as code with

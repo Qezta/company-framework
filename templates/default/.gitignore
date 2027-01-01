@@ -1,3 +1,10 @@
 .direnv/
 result
 result-*
+
+# Local Microsoft APM outputs
+/AGENTS.md
+/CLAUDE.md
+apm_modules/
+/.apm-local/
+/.claude/rules/project-knowledge.md

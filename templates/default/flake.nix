@@ -12,7 +12,10 @@
         system,
         pkgs,
         ...
-      }: {
+      }: let
+        customLib = import (inputs.infra-nixCfg + "/lib/custom.nix") {inherit (pkgs) lib;};
+        apm = customLib.mkApmBin pkgs;
+      in {
         # nixpkgs-unstable dropped x86_64-darwin; 26.05 is its last release.
         _module.args.pkgs = import (
           if system == "x86_64-darwin"
@@ -30,10 +33,19 @@
             exec alejandra "$@"
           '';
         };
+
+        devShells.default = pkgs.mkShellNoCC {
+          shellHook = customLib.mkApmInit pkgs apm;
+          packages = [apm pkgs.alejandra];
+        };
       };
     };
 
   inputs = {
+    infra-nixCfg = {
+      url = "github:DivitMittal/infra-nixCfg";
+      flake = false;
+    };
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     "nixpkgs-2605".url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     flake-parts.url = "github:hercules-ci/flake-parts";

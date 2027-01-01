@@ -1,3 +1,8 @@
+---
+description: Repository guidance for company-framework
+applyTo: "**"
+---
+
 # Agent instructions — company-framework
 
 Purpose: typed Nix module system describing a company; compiles to community-standard formats.
