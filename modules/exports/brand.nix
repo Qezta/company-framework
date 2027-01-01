@@ -7,9 +7,9 @@
 ## - tailwind.css: the same variables in a Tailwind CSS v4 `@theme` block,
 ##   whose `--color-*` and `--font-*` namespaces become utilities
 ##   (`bg-primary`, `font-body`).
-## - `colorSchemes` add a `prefers-color-scheme` block to both CSS files and a
-##   brand.<scheme>.tokens.json with the colours that change (the DTCG
-##   format has no modes).
+## - `colorSchemes` add a block per scheme to both CSS files, switched by the
+##   visitor's system or by the page, and a brand.<scheme>.tokens.json with
+##   the colours that change (the DTCG format has no modes).
 ##
 ## Only written when the company declares colours or fonts.
 {
@@ -72,19 +72,36 @@
     ${lib.concatLines vars}}
     ${lib.concatStrings (lib.mapAttrsToList schemeCss schemes)}'';
   ## Plain :root in both files: Tailwind's utilities read the variables, and
-  ## `@theme` cannot sit inside a media query.
-  schemeCss = scheme: colors: ''
-
-    @media (prefers-color-scheme: ${scheme}) {
-      :root {
-    ${lib.concatMapStrings (v: "  ${v}\n") (colorVars colors)}  }
-    }
-  '';
+  ## `@theme` cannot sit inside another rule.
+  schemeCss = scheme: colors: let
+    block = indent: selector: ''
+      ${indent}${selector} {
+      ${lib.concatMapStrings (v: "${indent}${v}\n") (colorVars colors)}${indent}}
+    '';
+  in
+    "\n"
+    + (
+      if cfg.exports.brand.schemeSwitch == "system"
+      then "@media (prefers-color-scheme: ${scheme}) {\n${block "  " ":root"}}\n"
+      else block "" ":root[data-theme=\"${scheme}\"]"
+    );
 in {
   options.company.exports.brand.enable = lib.mkOption {
     type = lib.types.bool;
     default = true;
     description = "Whether to export `brand/brand.tokens.json` (design tokens), `brand/brand.css` and `brand/tailwind.css` when brand colours or fonts are set, plus `brand/brand.<scheme>.tokens.json` for each colour scheme.";
+  };
+  options.company.exports.brand.schemeSwitch = lib.mkOption {
+    type = lib.types.enum ["system" "attribute"];
+    default = "system";
+    example = "attribute";
+    description = ''
+      What turns on a colour scheme from `brand.colorSchemes` in the CSS files.
+      `system` follows the visitor's system setting (`prefers-color-scheme`).
+      `attribute` ignores it: the colours in `brand.colors` apply until the
+      page sets `data-theme="light"` or `data-theme="dark"` on its root
+      element, for sites with one default look and their own switch.
+    '';
   };
 
   config.output.files = lib.mkIf (cfg.exports.brand.enable && (b.colors != {} || b.fonts != {})) ({

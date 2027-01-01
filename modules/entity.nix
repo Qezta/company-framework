@@ -75,8 +75,7 @@ in {
         };
         description = "Brand colours as hex (`#rgb` or `#rrggbb`), keyed by name. Exported as design tokens and CSS variables.";
       };
-      ## Only the two values of the CSS `prefers-color-scheme` media query, so
-      ## the export needs no selector or script convention.
+      ## The two values of the CSS `prefers-color-scheme` media query.
       colorSchemes = lib.genAttrs ["light" "dark"] (scheme:
         mkOption {
           type = types.attrsOf types.str;
@@ -92,10 +91,10 @@ in {
               text = "#f9fafb";
             };
           description = ''
-            Colours that replace the ones in `brand.colors` for people whose
-            system asks for a ${scheme} colour scheme. Name only the colours
-            that change; each must exist in `brand.colors`. Exported as a
-            `prefers-color-scheme: ${scheme}` block in the CSS files and as
+            Colours that replace the ones in `brand.colors` in the ${scheme}
+            colour scheme. Name only the colours that change; each must exist
+            in `brand.colors`. Exported as a block in the CSS files, switched
+            as `exports.brand.schemeSwitch` says, and as
             `brand/brand.${scheme}.tokens.json`.
           '';
         });
