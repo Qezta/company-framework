@@ -170,6 +170,16 @@ in [
     module.company.entity.brand.colors."brand.red" = "#f00";
   }
   {
+    name = "bad-scheme-hex-color";
+    expect = "brand light scheme color 'primary' is not a hex color: 'red'";
+    module.company.entity.brand.colorSchemes.light.primary = "red";
+  }
+  {
+    name = "unknown-scheme-color";
+    expect = "brand dark scheme color 'ghost' is not in brand colors";
+    module.company.entity.brand.colorSchemes.dark.ghost = "#fff";
+  }
+  {
     name = "missing-brand-logo-file";
     expect = "brand logo 'broken' svg file does not exist: 'assets/missing.svg'";
     module.company.entity.brand.logos.broken.files.svg = "assets/missing.svg";

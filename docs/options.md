@@ -237,6 +237,84 @@ string
 
 
 
+## company\.entity\.brand\.colorSchemes\.dark
+
+
+
+Colours that replace the ones in ` brand.colors ` in the dark
+colour scheme\. Name only the colours that change; each must exist
+in ` brand.colors `\. Exported as a block in the CSS files, switched
+as ` exports.brand.schemeSwitch ` says, and as
+` brand/brand.dark.tokens.json `\.
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  background = "#111827";
+  text = "#f9fafb";
+}
+```
+
+*Declared by:*
+ - [modules/entity\.nix](https://github.com/Qezta/company-framework/blob/main/modules/entity.nix)
+
+
+
+## company\.entity\.brand\.colorSchemes\.light
+
+
+
+Colours that replace the ones in ` brand.colors ` in the light
+colour scheme\. Name only the colours that change; each must exist
+in ` brand.colors `\. Exported as a block in the CSS files, switched
+as ` exports.brand.schemeSwitch ` says, and as
+` brand/brand.light.tokens.json `\.
+
+
+
+*Type:*
+attribute set of string
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+
+
+*Example:*
+
+```nix
+{
+  background = "#ffffff";
+  text = "#111827";
+}
+```
+
+*Declared by:*
+ - [modules/entity\.nix](https://github.com/Qezta/company-framework/blob/main/modules/entity.nix)
+
+
+
 ## company\.entity\.brand\.colors
 
 
@@ -901,7 +979,7 @@ true
 
 
 
-Whether to export ` brand/brand.tokens.json ` (design tokens), ` brand/brand.css ` and ` brand/tailwind.css ` when brand colours or fonts are set\.
+Whether to export ` brand/brand.tokens.json ` (design tokens), ` brand/brand.css ` and ` brand/tailwind.css ` when brand colours or fonts are set, plus ` brand/brand.<scheme>.tokens.json ` for each colour scheme\.
 
 
 
@@ -914,6 +992,42 @@ boolean
 
 ```nix
 true
+```
+
+*Declared by:*
+ - [modules/exports/brand\.nix](https://github.com/Qezta/company-framework/blob/main/modules/exports/brand.nix)
+
+
+
+## company\.exports\.brand\.schemeSwitch
+
+
+
+What turns on a colour scheme from ` brand.colorSchemes ` in the CSS files\.
+` system ` follows the visitor’s system setting (` prefers-color-scheme `)\.
+` attribute ` ignores it: the colours in ` brand.colors ` apply until the
+page sets ` data-theme="light" ` or ` data-theme="dark" ` on its root
+element, for sites with one default look and their own switch\.
+
+
+
+*Type:*
+one of “system”, “attribute”
+
+
+
+*Default:*
+
+```nix
+"system"
+```
+
+
+
+*Example:*
+
+```nix
+"attribute"
 ```
 
 *Declared by:*
@@ -2657,8 +2771,6 @@ list of (submodule)
 
 ## company\.systems\.\<name>\.codeowners\.\*\.owners
 
-
-
 Role ids that own matching paths\.
 
 
@@ -2748,6 +2860,8 @@ list of string
 
 
 ## company\.systems\.\<name>\.description
+
+
 
 What the system is\.
 

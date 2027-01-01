@@ -12,6 +12,10 @@
   "domains": {},
   "entity": {
     "brand": {
+      "colorSchemes": {
+        "dark": {},
+        "light": {}
+      },
       "colors": {
         "background": "#ffffff",
         "muted": "#9ca3af",

@@ -185,7 +185,7 @@ that uses every option.
 
 | Option | Holds |
 | --- | --- |
-| `company.entity` | Names, jurisdiction, public registration ids, domains, contacts, links, brand (palette, fonts, logos, usage rules) |
+| `company.entity` | Names, jurisdiction, public registration ids, domains, contacts, links, brand (palette, light and dark schemes, fonts, logos, usage rules) |
 | `company.people.<id>` | Name, email, GitHub login, roles, status, start/end dates |
 | `company.roles.<id>` | Description, parent role, GitHub team + permission, responsibilities |
 | `company.domains.<id>` | Description, owning role |

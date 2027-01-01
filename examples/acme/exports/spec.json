@@ -32,6 +32,13 @@
   },
   "entity": {
     "brand": {
+      "colorSchemes": {
+        "dark": {},
+        "light": {
+          "background": "#f7f7f7",
+          "text": "#222"
+        }
+      },
       "colors": {
         "background": "#060606",
         "primary": "#ff0052",

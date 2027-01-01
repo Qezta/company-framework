@@ -136,6 +136,26 @@ in
         failed = [];
       };
     };
+    testBrandSchemeSwitch = let
+      css = switch:
+        (companyLib.evalCompany {
+          modules = [base {company.exports.brand.schemeSwitch = switch;}];
+        })
+        .config.output.files."brand/brand.css".value;
+      system = css "system";
+      attribute = css "attribute";
+    in {
+      expr = {
+        system = lib.hasInfix "@media (prefers-color-scheme: light) {\n  :root {\n    --color-background: #f7f7f7;" system;
+        attribute = lib.hasInfix ":root[data-theme=\"light\"] {\n  --color-background: #f7f7f7;" attribute;
+        attributeIgnoresSystem = lib.hasInfix "prefers-color-scheme" attribute;
+      };
+      expected = {
+        system = true;
+        attribute = true;
+        attributeIgnoresSystem = false;
+      };
+    };
     testReachable = {
       expr = lib.sort (x: y: x < y) (graph.reachable {
           a = ["b"];
